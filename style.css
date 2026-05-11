@@ -1,0 +1,8 @@
+body { font-family: sans-serif; background: #f0f7f0; color: #2d4a2d; }
+.container { max-width: 800px; margin: auto; text-align: center; }
+.simulador { display: flex; justify-content: space-around; padding: 20px; background: white; border-radius: 15px; box-shadow: 0 10px 20px rgba(0,0,0,0.1); }
+.controles { text-align: left; width: 40%; }
+.control-group { margin-bottom: 20px; }
+input[type="range"] { width: 100%; }
+#morango-display { font-size: 100px; margin-top: 20px; }
+.status-box { background: #e8f5e9; padding: 10px; border-radius: 8px; }

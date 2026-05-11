@@ -1,0 +1,62 @@
+// Selecionando os elementos da tela
+const tempSlider = document.getElementById('temp-slider');
+const aguaSlider = document.getElementById('agua-slider');
+const tempVal = document.getElementById('temp-val');
+const aguaVal = document.getElementById('agua-val');
+const statusTexto = document.getElementById('status-texto');
+const impactoVal = document.getElementById('impacto-val');
+const morangoDisplay = document.getElementById('morango-display');
+const alertaMsg = document.getElementById('alerta-mensagem');
+
+function atualizarSimulador() {
+    const temp = parseInt(tempSlider.value);
+    const agua = parseInt(aguaSlider.value);
+
+    // Atualiza os números na tela
+    tempVal.innerText = temp;
+    aguaVal.innerText = agua;
+
+    let mensagem = "Condições Ideais";
+    let status = "Saudável";
+    let emoji = "🍓";
+    let corImpacto = "green";
+    let textoImpacto = "Baixo";
+
+    // Lógica de Equilíbrio (O coração do projeto Agrinho)
+    
+    // Teste de Temperatura
+    if (temp > 30) {
+        status = "Estresse Térmico";
+        emoji = "🥀";
+        mensagem = "Muito calor! Aumente a ventilação para economizar energia.";
+    } else if (temp < 12) {
+        status = "Crescimento Lento";
+        emoji = "❄️";
+        mensagem = "Temperatura muito baixa para o morango.";
+    }
+
+    // Teste de Água (Sustentabilidade)
+    if (agua > 80) {
+        textoImpacto = "ALTO (Desperdício)";
+        corImpacto = "red";
+        if (status === "Saudável") status = "Encharcado";
+    } else if (agua < 30) {
+        status = "Seca";
+        emoji = "🍂";
+        mensagem = "A planta precisa de água!";
+    }
+
+    // Aplicando as mudanças no HTML
+    statusTexto.innerText = status;
+    alertaMsg.innerText = mensagem;
+    morangoDisplay.innerText = emoji;
+    impactoVal.innerText = textoImpacto;
+    impactoVal.style.color = corImpacto;
+}
+
+// Escutando as mudanças nos sliders
+tempSlider.addEventListener('input', atualizarSimulador);
+aguaSlider.addEventListener('input', atualizarSimulador);
+
+// Iniciar
+atualizarSimulador();

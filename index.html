@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Simulador de Estufa Sustentável - Agrinho 2026</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>Simulador de Estufa de Morango</h1>
+            <p>Tema: Agro Forte e Futuro Sustentável</p>
+        </header>
+
+        <main class="simulador">
+            <section class="controles">
+                <div class="control-group">
+                    <label>Temperatura: <span id="temp-val">22</span>°C</label>
+                    <input type="range" id="temp-slider" min="5" max="45" value="22">
+                </div>
+
+                <div class="control-group">
+                    <label>Irrigação: <span id="agua-val">50</span>%</label>
+                    <input type="range" id="agua-slider" min="0" max="100" value="50">
+                </div>
+                
+                <div class="status-box">
+                    <h3>Status da Planta: <span id="status-texto">Saudável</span></h3>
+                    <p>Impacto Ambiental: <strong id="impacto-val">Baixo</strong></p>
+                </div>
+            </section>
+
+            <section class="visualizacao">
+                <div id="morango-display">🍓</div>
+                <div id="alerta-mensagem">Condições Ideais</div>
+            </section>
+        </main>
+    </div>
+    <script src="script.js"></script>
+</body>
+</html>
